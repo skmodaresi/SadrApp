@@ -16,10 +16,13 @@
     <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="10" Margin="0,0,0,8">
       <DockPanel LastChildFill="False">
         <StackPanel Orientation="Horizontal">
-          <Button x:Name="BtnPrevWeek" Content="◀ هفته قبل" Style="{StaticResource GhostBtn}"/>
+          <Button x:Name="BtnPrevWeek" Content="◀ هفته قبل" Style="{StaticResource GhostBtn}"
+                  ToolTip="نمایش چک‌های هفتهٔ قبل"/>
           <TextBlock x:Name="TxtWeekLabel" Style="{StaticResource H2}" VerticalAlignment="Center" Margin="14,0"/>
-          <Button x:Name="BtnNextWeek" Content="هفته بعد ▶" Style="{StaticResource GhostBtn}"/>
-          <Button x:Name="BtnThisWeek" Content="این هفته" Style="{StaticResource GhostBtn}" Margin="12,0,0,0"/>
+          <Button x:Name="BtnNextWeek" Content="هفته بعد ▶" Style="{StaticResource GhostBtn}"
+                  ToolTip="نمایش چک‌های هفتهٔ بعد"/>
+          <Button x:Name="BtnThisWeek" Content="این هفته" Style="{StaticResource GhostBtn}" Margin="12,0,0,0"
+                  ToolTip="بازگشت به هفتهٔ جاری"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
           <TextBlock Text="وصولی هفته:" VerticalAlignment="Center" Foreground="#44506B"/>

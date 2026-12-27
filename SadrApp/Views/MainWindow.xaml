@@ -5,7 +5,8 @@
         Title="سامانه حسابداری و مدیریت پروژه - صدر" Height="720" Width="1180"
         FlowDirection="RightToLeft"
         WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource PageBgBrush}">
+        Background="{DynamicResource PageBgBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
   <DockPanel>
     <Border DockPanel.Dock="Top" Background="{DynamicResource PrimaryDarkBrush}" Padding="14,10">
       <DockPanel>
@@ -21,14 +22,14 @@
       <!-- daily-use groups first: invoices → accounting → warehouse → master data → system -->
       <MenuItem Header="🧾 فاکتورها">
         <MenuItem Header="📄 پیش‌فاکتورها" x:Name="MnuPreInvoices"/>
-        <MenuItem Header="🧾 فاکتورهای فروش" x:Name="MnuSellInvoices"/>
+        <MenuItem Header="🧾 فاکتورهای فروش" x:Name="MnuSellInvoices" InputGestureText="Ctrl+Shift+I"/>
         <MenuItem Header="🛒 فاکتورهای خرید" x:Name="MnuBuyInvoices"/>
         <MenuItem Header="📋 همه فاکتورها" x:Name="MnuAllInvoices"/>
       </MenuItem>
       <MenuItem Header="📊 حسابداری">
         <MenuItem Header="💰 صندوق‌ها" x:Name="MnuCashes"/>
-        <MenuItem Header="💵 تراکنش‌های مالی" x:Name="MnuMoneyTransactions"/>
-        <MenuItem Header="📈 موجودی صندوق‌ها و بانک" x:Name="MnuBalancesDashboard"/>
+        <MenuItem Header="💵 تراکنش‌های مالی" x:Name="MnuMoneyTransactions" InputGestureText="Ctrl+Shift+T"/>
+        <MenuItem Header="📈 موجودی صندوق‌ها و بانک" x:Name="MnuBalancesDashboard" InputGestureText="Ctrl+Shift+B"/>
         <Separator/>
         <MenuItem Header="🧩 گروه‌های حساب" x:Name="MnuAccountGroups"/>
         <MenuItem Header="📚 حساب‌های کل" x:Name="MnuGeneralAccounts"/>
@@ -36,16 +37,16 @@
         <MenuItem Header="📄 حساب‌های تفصیلی" x:Name="MnuDetailAccounts"/>
       </MenuItem>
       <MenuItem Header="🏭 انبار">
-        <MenuItem Header="📦 حواله‌های انبار" x:Name="MnuWarehouseTransfers"/>
-        <MenuItem Header="📊 گزارش موجودی" x:Name="MnuWarehouseStockReport"/>
+        <MenuItem Header="📦 حواله‌های انبار" x:Name="MnuWarehouseTransfers" InputGestureText="Ctrl+Shift+W"/>
+        <MenuItem Header="📊 گزارش موجودی" x:Name="MnuWarehouseStockReport" InputGestureText="Ctrl+Shift+R"/>
       </MenuItem>
       <MenuItem Header="💼 پرونده‌ها">
-        <MenuItem Header="👥 اشخاص" x:Name="MnuPeople"/>
+        <MenuItem Header="👥 اشخاص" x:Name="MnuPeople" InputGestureText="Ctrl+Shift+P"/>
         <MenuItem Header="🏢 شرکت‌ها" x:Name="MnuCompanies"/>
         <MenuItem Header="🤝 مشتریان و تأمین‌کنندگان" x:Name="MnuCustomersProviders"/>
         <Separator/>
         <MenuItem Header="🗂 دسته‌بندی کالا" x:Name="MnuProductCategories"/>
-        <MenuItem Header="📦 کالاها" x:Name="MnuProducts"/>
+        <MenuItem Header="📦 کالاها" x:Name="MnuProducts" InputGestureText="Ctrl+Shift+K"/>
         <MenuItem Header="🏷 برندها" x:Name="MnuBrands"/>
         <MenuItem Header="📏 واحدهای شمارش" x:Name="MnuUnits"/>
         <MenuItem Header="🏷️ ویژگی‌های کالا" x:Name="MnuAttributes"/>
@@ -54,12 +55,12 @@
         <MenuItem Header="🏛 شعب بانک‌ها" x:Name="MnuBankBranches"/>
         <MenuItem Header="💳 حساب‌های بانکی" x:Name="MnuBankAccounts"/>
         <MenuItem Header="📒 دفتر تراکنش‌های بانکی" x:Name="MnuBankTransactions"/>
-        <MenuItem Header="🧾 مدیریت چک‌ها" x:Name="MnuCheques"/>
-        <MenuItem Header="📅 سررسید چک‌ها" x:Name="MnuChequeDashboard"/>
+        <MenuItem Header="🧾 مدیریت چک‌ها" x:Name="MnuCheques" InputGestureText="Ctrl+Shift+C"/>
+        <MenuItem Header="📅 سررسید چک‌ها" x:Name="MnuChequeDashboard" InputGestureText="Ctrl+Shift+D"/>
         <Separator/>
         <MenuItem Header="📁 دسته‌بندی پروژه" x:Name="MnuProjectCategories"/>
-        <MenuItem Header="📈 پروژه‌ها" x:Name="MnuProjects"/>
-        <MenuItem Header="📋 وظایف پروژه‌ها" x:Name="MnuTasks"/>
+        <MenuItem Header="📈 پروژه‌ها" x:Name="MnuProjects" InputGestureText="Ctrl+Shift+J"/>
+        <MenuItem Header="📋 وظایف پروژه‌ها" x:Name="MnuTasks" InputGestureText="Ctrl+Shift+M"/>
         <MenuItem Header="🏬 انبارها" x:Name="MnuWarehouses"/>
         <Separator/>
         <MenuItem Header="💱 واحدهای پول" x:Name="MnuCurrencies"/>
@@ -67,19 +68,112 @@
         <MenuItem Header="👤 کاربران برنامه" x:Name="MnuUsers"/>
       </MenuItem>
       <MenuItem Header="⚙️ سیستم">
-        <MenuItem Header="⚙️ تنظیمات برنامه" x:Name="MnuAppSettings"/>
+        <MenuItem Header="⚙️ تنظیمات برنامه" x:Name="MnuAppSettings" InputGestureText="Ctrl+,"/>
         <MenuItem Header="🔌 تنظیمات اتصال به پایگاه داده" x:Name="MnuConnection"/>
         <MenuItem Header="💾 پشتیبان‌گیری و بازیابی" x:Name="MnuBackup"/>
         <MenuItem Header="🖨 تنظیمات چاپ فاکتور" x:Name="MnuPrintSettings"/>
         <MenuItem Header="🔤 تنظیمات فونت" x:Name="MnuFontSettings"/>
         <Separator/>
         <MenuItem Header="⬆️ بروزرسانی ساختار پایگاه داده" x:Name="MnuDbUpgrade"/>
-        <MenuItem Header="↩️ خروج" x:Name="MnuExit"/>
+        <MenuItem Header="↩️ خروج" x:Name="MnuExit" InputGestureText="Alt+F4"/>
+      </MenuItem>
+      <MenuItem Header="❓ راهنما">
+        <MenuItem Header="🏠 صفحهٔ اصلی" x:Name="MnuHome"/>
+        <Separator/>
+        <MenuItem Header="📘 راهنمای کامل برنامه" x:Name="MnuHelpFull" InputGestureText="F1"/>
+        <MenuItem Header="🚀 شروع سریع" x:Name="MnuHelpStart"/>
+        <MenuItem Header="⌨️ میان‌برهای صفحه‌کلید" x:Name="MnuHelpShortcuts"/>
+        <Separator/>
+        <MenuItem Header="ℹ️ درباره برنامه" x:Name="MnuHelpAbout"/>
       </MenuItem>
     </Menu>
 
+    <!-- quick access toolbar (very common daily actions, colored icon tiles + captions) -->
+    <Border DockPanel.Dock="Top" Background="White" BorderBrush="{DynamicResource BorderBrushResource}"
+            BorderThickness="0,0,0,1" Padding="10,5">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="⚡ دسترسی سریع" Foreground="#6A7690" FontSize="11.5" FontWeight="SemiBold"
+                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <Border Width="1" Background="#E3E9F5" Margin="0,2,8,2"/>
+        <Button x:Name="QAInvoice" Style="{StaticResource QuickAccessButton}"
+                AutomationProperties.Name="فاکتور فروش" ToolTip="فاکتورهای فروش (Ctrl+Shift+I)">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="26" Height="26" CornerRadius="7" Background="#E7F1FF" Margin="0,0,6,0">
+              <TextBlock Text="🧾" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="فاکتور فروش" FontSize="12" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="QAMoney" Style="{StaticResource QuickAccessButton}"
+                AutomationProperties.Name="تراکنش مالی" ToolTip="تراکنش‌های مالی (Ctrl+Shift+T)">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="26" Height="26" CornerRadius="7" Background="#EAF7EE" Margin="0,0,6,0">
+              <TextBlock Text="💰" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="تراکنش مالی" FontSize="12" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="QAChequeDue" Style="{StaticResource QuickAccessButton}"
+                AutomationProperties.Name="سررسید چک‌ها" ToolTip="سررسید چک‌ها (Ctrl+Shift+D)">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="26" Height="26" CornerRadius="7" Background="#FFF3E0" Margin="0,0,6,0">
+              <TextBlock Text="📅" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="سررسید چک" FontSize="12" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="QAWarehouse" Style="{StaticResource QuickAccessButton}"
+                AutomationProperties.Name="حواله‌های انبار" ToolTip="حواله‌های انبار (Ctrl+Shift+W)">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="26" Height="26" CornerRadius="7" Background="#E6F5F3" Margin="0,0,6,0">
+              <TextBlock Text="🏭" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="حواله انبار" FontSize="12" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="QAProducts" Style="{StaticResource QuickAccessButton}"
+                AutomationProperties.Name="کالاها" ToolTip="کالاها و قیمت‌گذاری (Ctrl+Shift+K)">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="26" Height="26" CornerRadius="7" Background="#F3EAFD" Margin="0,0,6,0">
+              <TextBlock Text="📦" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="کالاها" FontSize="12" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="QAPeople" Style="{StaticResource QuickAccessButton}"
+                AutomationProperties.Name="اشخاص" ToolTip="اشخاص، شرکت‌ها و طرف‌حساب‌ها (Ctrl+Shift+P)">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="26" Height="26" CornerRadius="7" Background="#E7F1FF" Margin="0,0,6,0">
+              <TextBlock Text="👥" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="اشخاص" FontSize="12" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="QATasks" Style="{StaticResource QuickAccessButton}"
+                AutomationProperties.Name="وظایف" ToolTip="وظایف پروژه‌ها (Ctrl+Shift+M)">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="26" Height="26" CornerRadius="7" Background="#FFF3E0" Margin="0,0,6,0">
+              <TextBlock Text="📋" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="وظایف" FontSize="12" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Border Width="1" Background="#E3E9F5" Margin="4,2,8,2"/>
+        <Button x:Name="QAHelp" Style="{StaticResource QuickAccessButton}"
+                AutomationProperties.Name="راهنما" ToolTip="راهنمای کامل فارسی (F1)">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="26" Height="26" CornerRadius="7" Background="#EAF7EE" Margin="0,0,6,0">
+              <TextBlock Text="📘" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="راهنما" FontSize="12" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Border>
+
     <Border DockPanel.Dock="Bottom" Background="{DynamicResource StatusBarBrush}" Padding="12,6">
       <DockPanel>
+        <TextBlock x:Name="UserText" DockPanel.Dock="Right" Foreground="#2B4A78" FontSize="12" FontWeight="SemiBold" Margin="0,0,18,0"/>
         <TextBlock x:Name="StatusText" DockPanel.Dock="Right" Foreground="#44506B" FontSize="12" Text="آماده"/>
         <TextBlock x:Name="ConnText" DockPanel.Dock="Left" Foreground="#8A94A8" FontSize="11" HorizontalAlignment="Left"/>
       </DockPanel>

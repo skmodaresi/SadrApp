@@ -18,8 +18,10 @@
     </StackPanel>
 
     <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
-      <Button x:Name="BtnNew" Content="➕ ثبت دریافت/پرداخت" Style="{StaticResource PrimaryBtn}"/>
-      <Button x:Name="BtnDelete" Content="🗑 حذف" Style="{StaticResource GhostBtn}" Margin="8,0,0,0"/>
+      <Button x:Name="BtnNew" Content="➕ ثبت دریافت/پرداخت" Style="{StaticResource PrimaryBtn}"
+              ToolTip="ثبت دریافت یا پرداخت جدید برای همین فاکتور (چند تراکنش مجاز است)"/>
+      <Button x:Name="BtnDelete" Content="🗑 حذف" Style="{StaticResource GhostBtn}" Margin="8,0,0,0"
+              ToolTip="حذف تراکنش انتخاب‌شده از فاکتور (اثر آن روی موجودی برمی‌گردد)"/>
       <TextBlock x:Name="TxtBalance" VerticalAlignment="Center" Margin="20,0,0,0" Style="{StaticResource H2}"/>
     </StackPanel>
 

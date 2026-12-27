@@ -18,12 +18,18 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
-          <Button x:Name="BtnNew" Content="➕ پروژه جدید" Style="{StaticResource PrimaryBtn}" Margin="0,0,6,0"/>
-          <Button x:Name="BtnAddChild" Content="↳ زیرپروژه" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"/>
-          <Button x:Name="BtnEdit" Content="✏️ ویرایش" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"/>
-          <Button x:Name="BtnTasks" Content="📋 وظایف" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"/>
-          <Button x:Name="BtnDelete" Content="🗑 حذف" Style="{StaticResource DangerBtn}" Margin="0,0,6,0"/>
-          <Button x:Name="BtnReload" Content="🔄 بازخوانی" Style="{StaticResource GhostBtn}"/>
+          <Button x:Name="BtnNew" Content="➕ پروژه جدید" Style="{StaticResource PrimaryBtn}" Margin="0,0,6,0"
+                  ToolTip="تعریف پروژهٔ جدید در سطح ریشه"/>
+          <Button x:Name="BtnAddChild" Content="↳ زیرپروژه" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"
+                  ToolTip="تعریف پروژهٔ جدید زیر پروژهٔ انتخاب‌شده"/>
+          <Button x:Name="BtnEdit" Content="✏️ ویرایش" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"
+                  ToolTip="ویرایش پروژهٔ انتخاب‌شده (دوبار کلیک هم کار می‌کند)"/>
+          <Button x:Name="BtnTasks" Content="📋 وظایف" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"
+                  ToolTip="باز کردن صفحهٔ وظایف پروژهٔ انتخاب‌شده"/>
+          <Button x:Name="BtnDelete" Content="🗑 حذف" Style="{StaticResource DangerBtn}" Margin="0,0,6,0"
+                  ToolTip="حذف پروژهٔ انتخاب‌شده (نباید زیرپروژه داشته باشد)"/>
+          <Button x:Name="BtnReload" Content="🔄 بازخوانی" Style="{StaticResource GhostBtn}"
+                  ToolTip="بارگذاری دوبارهٔ درخت پروژه‌ها از پایگاه داده"/>
         </StackPanel>
 
         <TreeView x:Name="Tree" Grid.Row="1"

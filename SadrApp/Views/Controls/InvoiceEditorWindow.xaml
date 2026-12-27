@@ -6,7 +6,8 @@
         Title="فاکتور" Height="760" Width="1150" MinHeight="640" MinWidth="980"
         FlowDirection="RightToLeft"
         WindowStartupLocation="CenterOwner"
-        Background="{DynamicResource PageBgBrush}">
+        Background="{DynamicResource PageBgBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
   <Grid Margin="14">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto"/>
@@ -59,9 +60,11 @@
     <!-- line items -->
     <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="10,8" Margin="0,0,0,8">
       <StackPanel Orientation="Horizontal">
-        <Button x:Name="BtnAddRow" Content="➕ افزودن کالا" Style="{StaticResource PrimaryBtn}"/>
-        <Button x:Name="BtnRemoveRow" Content="🗑 حذف ردیف" Style="{StaticResource DangerBtn}" Margin="8,0,0,0"/>
-        <TextBlock x:Name="HintText" Text="برای انتخاب کالا روی ستون «کالا» دوبار کلیک کنید؛ برای مقادیر روی ستون‌های دیگر دوبار کلیک کنید" Foreground="#8A94A8"
+        <Button x:Name="BtnAddRow" Content="➕ افزودن کالا" Style="{StaticResource PrimaryBtn}"
+                ToolTip="انتخاب کالا از فهرست یا تعریف کالای جدید"/>
+        <Button x:Name="BtnRemoveRow" Content="🗑 حذف ردیف" Style="{StaticResource DangerBtn}" Margin="8,0,0,0"
+                ToolTip="حذف ردیف انتخاب‌شده"/>
+        <TextBlock x:Name="HintText" Text="برای انتخاب کالا روی ستون «کالا» دوبار کلیک کنید؛ برای مقادیر روی ستون‌های دیگر دوبار کلیک کنید | ذخیره: Ctrl+S" Foreground="#8A94A8"
                    FontSize="11" VerticalAlignment="Center" Margin="14,0,0,0"/>
         <TextBlock x:Name="ErrorText" Foreground="#D9534F" FontSize="12" VerticalAlignment="Center" Margin="14,0,0,0"/>
       </StackPanel>
@@ -97,10 +100,12 @@
 
     <!-- buttons -->
     <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,12,0,0">
-      <Button x:Name="BtnSave" Content="💾 ذخیره فاکتور" Style="{StaticResource PrimaryBtn}" MinWidth="130"/>
+      <Button x:Name="BtnSave" Content="💾 ذخیره فاکتور" Style="{StaticResource PrimaryBtn}" MinWidth="130"
+              ToolTip="ذخیرهٔ فاکتور (Ctrl+S یا Ctrl+Enter)"/>
       <Button x:Name="BtnMoney" Content="💰 تراکنش‌های مالی" Style="{StaticResource GhostBtn}" MinWidth="130" Margin="8,0,0,0"
               Visibility="Hidden" ToolTip="دریافت/پرداخت‌های این فاکتور (چند تراکنش مجاز است)"/>
-      <Button x:Name="BtnCancel" Content="انصراف" Style="{StaticResource GhostBtn}" MinWidth="100" Margin="8,0,0,0" IsCancel="True"/>
+      <Button x:Name="BtnCancel" Content="انصراف" Style="{StaticResource GhostBtn}" MinWidth="100" Margin="8,0,0,0" IsCancel="True"
+              ToolTip="انصراف و بستن فرم (Esc)"/>
       <Button x:Name="BtnPrint" Content="🖨 چاپ / PDF" Style="{StaticResource GhostBtn}" MinWidth="120" Margin="24,0,0,0"
               Visibility="Hidden" ToolTip="چاپ یا ذخیره PDF فاکتور ذخیره‌شده"/>
     </StackPanel>

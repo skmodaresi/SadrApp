@@ -31,10 +31,14 @@
     </Border>
 
     <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,0">
-      <Button x:Name="BtnNew" Content="➕ گزارش جدید" Style="{StaticResource PrimaryBtn}" Margin="0,0,6,0"/>
-      <Button x:Name="BtnEdit" Content="✏️ ویرایش" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"/>
-      <Button x:Name="BtnDelete" Content="🗑 حذف" Style="{StaticResource DangerBtn}" Margin="0,0,6,0"/>
-      <Button x:Name="BtnClose" Content="بستن" Style="{StaticResource GhostBtn}" IsCancel="True"/>
+      <Button x:Name="BtnNew" Content="➕ گزارش جدید" Style="{StaticResource PrimaryBtn}" Margin="0,0,6,0"
+              ToolTip="ثبت گزارش پیشرفت و هزینه برای این وظیفه"/>
+      <Button x:Name="BtnEdit" Content="✏️ ویرایش" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"
+              ToolTip="ویرایش گزارش انتخاب‌شده (دوبار کلیک هم کار می‌کند)"/>
+      <Button x:Name="BtnDelete" Content="🗑 حذف" Style="{StaticResource DangerBtn}" Margin="0,0,6,0"
+              ToolTip="حذف گزارش انتخاب‌شده"/>
+      <Button x:Name="BtnClose" Content="بستن" Style="{StaticResource GhostBtn}" IsCancel="True"
+              ToolTip="بستن پنجره (Esc)"/>
     </StackPanel>
   </Grid>
 </Window>

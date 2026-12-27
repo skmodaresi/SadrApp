@@ -23,8 +23,10 @@
 
     <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="8" Margin="0,0,0,8">
       <StackPanel Orientation="Horizontal">
-        <Button x:Name="BtnAccept" Content="✅ تأیید انجام حواله" Style="{StaticResource GhostBtn}"/>
-        <Button x:Name="BtnUnaccept" Content="↩️ لغو تأیید" Style="{StaticResource GhostBtn}" Margin="10,0,0,0"/>
+        <Button x:Name="BtnAccept" Content="✅ تأیید انجام حواله" Style="{StaticResource GhostBtn}"
+                ToolTip="تأیید حوالهٔ انتخاب‌شده توسط انباردار یا مدیر — موجودی انبار را تغییر می‌دهد"/>
+        <Button x:Name="BtnUnaccept" Content="↩️ لغو تأیید" Style="{StaticResource GhostBtn}" Margin="10,0,0,0"
+                ToolTip="برگرداندن حوالهٔ تأییدشده به وضعیت در انتظار تأیید"/>
         <TextBlock x:Name="TxtRoleHint" VerticalAlignment="Center" Margin="16,0,0,0" Foreground="#8A93A6" FontSize="12"/>
       </StackPanel>
     </Border>

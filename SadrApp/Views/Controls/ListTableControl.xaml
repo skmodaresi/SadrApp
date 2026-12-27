@@ -10,20 +10,29 @@
     <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="10" Margin="0,0,0,8">
       <DockPanel LastChildFill="True">
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-          <Button x:Name="BtnNew" Content="➕ جدید" Style="{StaticResource PrimaryBtn}" Margin="0,0,6,0"/>
-          <Button x:Name="BtnEdit" Content="✏️ ویرایش" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"/>
-          <Button x:Name="BtnDelete" Content="🗑 حذف" Style="{StaticResource DangerBtn}" Margin="0,0,6,0"/>
-          <Button x:Name="BtnRefresh" Content="🔄 بازخوانی" Style="{StaticResource GhostBtn}"/>
-          <Button x:Name="BtnPrint" Content="🖨 چاپ" Style="{StaticResource GhostBtn}" Margin="12,0,0,0" Visibility="Collapsed"/>
+          <Button x:Name="BtnNew" Content="➕ جدید" Style="{StaticResource PrimaryBtn}" Margin="0,0,6,0"
+                  ToolTip="ثبت مورد جدید (Ctrl+N)"/>
+          <Button x:Name="BtnEdit" Content="✏️ ویرایش" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"
+                  ToolTip="ویرایش مورد انتخاب‌شده (F2)"/>
+          <Button x:Name="BtnDelete" Content="🗑 حذف" Style="{StaticResource DangerBtn}" Margin="0,0,6,0"
+                  ToolTip="حذف مورد انتخاب‌شده (Delete)"/>
+          <Button x:Name="BtnRefresh" Content="🔄 بازخوانی" Style="{StaticResource GhostBtn}"
+                  ToolTip="بازخوانی فهرست از پایگاه داده (F5)"/>
+          <Button x:Name="BtnPrint" Content="🖨 چاپ" Style="{StaticResource GhostBtn}" Margin="12,0,0,0" Visibility="Collapsed"
+                  ToolTip="چاپ یا پیش‌نمایش مورد انتخاب‌شده (Ctrl+P)"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+          <TextBlock x:Name="CountText" VerticalAlignment="Center" Margin="0,0,14,0"
+                     Foreground="#8A94A8" FontSize="11.5"/>
           <TextBlock Text="جستجو:" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#44506B"/>
-          <TextBox x:Name="SearchBox" Width="220" Style="{StaticResource Input}"/>
+          <TextBox x:Name="SearchBox" Width="220" Style="{StaticResource Input}"
+                   ToolTip="جستجو در عنوان، کد، توضیحات و ستون اضافی (Ctrl+F)"/>
         </StackPanel>
       </DockPanel>
     </Border>
 
     <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="4">
+      <Grid>
       <DataGrid x:Name="Grid"
                 AutoGenerateColumns="False"
                 CanUserAddRows="False"
@@ -45,6 +54,12 @@
           <DataGridTextColumn Header="توضیحات" Binding="{Binding Description}" Width="2*"/>
         </DataGrid.Columns>
       </DataGrid>
+      <TextBlock x:Name="EmptyHint"
+                 Text="هنوز موردی ثبت نشده یا جستجو نتیجه‌ای ندارد.&#x0a;با دکمهٔ «➕ جدید» اولین رکورد را بسازید یا عبارت جستجو را تغییر دهید."
+                 TextAlignment="Center" Foreground="#9AA5B8" FontSize="13" LineHeight="24"
+                 HorizontalAlignment="Center" VerticalAlignment="Center"
+                 IsHitTestVisible="False" Margin="20" Visibility="Collapsed"/>
+      </Grid>
     </Border>
   </Grid>
 </UserControl>

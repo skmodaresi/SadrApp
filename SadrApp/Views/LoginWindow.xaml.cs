@@ -20,6 +20,7 @@ public partial class LoginWindow : Window
         TxtReveal.FlowDirection = FlowDirection.LeftToRight;
         BtnLogin.Click += async (_, _) => await TryLoginAsync();
         BtnExit.Click += (_, _) => { DialogResult = false; Close(); };
+        BtnHelp.Click += (_, _) => HelpService.ShowHelp(this);
         TxtPassword.KeyDown += async (_, e) => { if (e.Key == Key.Enter) { await TryLoginAsync(); } };
         // Two-way sync between the masked PasswordBox and the reveal TextBox.
         // Both directions must be guarded with _syncing: an unguarded write-back like
@@ -43,6 +44,15 @@ public partial class LoginWindow : Window
     }
 
     private bool _syncing;
+
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.F1)
+        {
+            HelpService.ShowHelp(this);
+            e.Handled = true;
+        }
+    }
 
     private void Header_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DragMove();
 

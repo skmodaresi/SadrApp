@@ -19,7 +19,8 @@
           <ComboBox x:Name="CmbStatus" Width="140"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-          <Button x:Name="BtnReports" Content="📋 گزارش‌های وظیفه" Style="{StaticResource GhostBtn}"/>
+          <Button x:Name="BtnReports" Content="📋 گزارش‌های وظیفه" Style="{StaticResource GhostBtn}"
+                  ToolTip="مشاهده و ثبت گزارش‌های پیشرفت و هزینهٔ وظیفهٔ انتخاب‌شده"/>
         </StackPanel>
       </DockPanel>
     </Border>

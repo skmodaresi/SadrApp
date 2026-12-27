@@ -27,15 +27,18 @@
               <Image x:Name="LogoPreview" Stretch="Uniform"/>
             </Border>
             <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-              <Button x:Name="BtnPickLogo" Content="📁 انتخاب تصویر…" Style="{StaticResource GhostBtn}" Margin="0,0,0,6"/>
-              <Button x:Name="BtnClearLogo" Content="✖ حذف لوگو" Style="{StaticResource GhostBtn}" Margin="0,0,0,6"/>
+              <Button x:Name="BtnPickLogo" Content="📁 انتخاب تصویر…" Style="{StaticResource GhostBtn}" Margin="0,0,0,6"
+                      ToolTip="انتخاب تصویر PNG یا JPG حداکثر ۲ مگابایت برای چاپ روی فاکتور"/>
+              <Button x:Name="BtnClearLogo" Content="✖ حذف لوگو" Style="{StaticResource GhostBtn}" Margin="0,0,0,6"
+                      ToolTip="حذف لوگوی ذخیره‌شده"/>
               <TextBlock Text="PNG یا JPG، حداکثر ۲MB — وقتی چیدمان چاپ لوگوی خودش را نداشته باشد این تصویر چاپ می‌شود."
                          Foreground="{DynamicResource MutedBrush}" FontSize="10.5" MaxWidth="360" TextWrapping="Wrap"/>
             </StackPanel>
           </StackPanel>
 
           <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-            <Button x:Name="BtnSave" Content="💾 ذخیره" Style="{StaticResource PrimaryBtn}" MinWidth="110"/>
+            <Button x:Name="BtnSave" Content="💾 ذخیره" Style="{StaticResource PrimaryBtn}" MinWidth="110"
+                    ToolTip="ذخیرهٔ نام فروشنده و لوگو برای چاپ فاکتور"/>
             <TextBlock x:Name="TxtSavedStatus" VerticalAlignment="Center" Margin="10,0,0,0"
                        Foreground="{DynamicResource SuccessBrush}" FontWeight="SemiBold"/>
           </StackPanel>

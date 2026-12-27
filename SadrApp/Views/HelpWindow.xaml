@@ -1,0 +1,113 @@
+<Window x:Class="SadrApp.Views.HelpWindow"
+        Icon="pack://application:,,,/Assets/app.ico"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="راهنمای سامانه صدر" Height="760" Width="1100" MinHeight="560" MinWidth="880"
+        FlowDirection="RightToLeft"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource PageBgBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+  <Grid Margin="14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- header -->
+    <Border Grid.Row="0" Background="{DynamicResource PrimaryDarkBrush}" CornerRadius="10" Padding="16,12" Margin="0,0,0,10">
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <TextBlock Text="📘" FontSize="24" Margin="0,0,10,0" VerticalAlignment="Center"/>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="راهنمای کامل سامانه حسابداری و مدیریت پروژه — صدر"
+                       Foreground="White" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Text="راهنمای گام‌به‌گام همهٔ بخش‌ها، فرمول‌ها، نقش‌ها و میان‌برها — کلید F1 در همه‌جا این پنجره را باز می‌کند"
+                       Foreground="#B9CCF5" FontSize="11" Margin="0,3,0,0"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+          <TextBlock Text="🔍" FontSize="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
+          <TextBox x:Name="TxtSearch" Width="220" FontSize="12" Padding="8,6"
+                   Background="White" Foreground="#22314F" BorderThickness="0"
+                   ToolTip="جستجو در عنوان‌ها و متن راهنما (Ctrl+F)"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- body: navigation (right) + document (left) -->
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="250"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="6" Margin="0,0,10,0">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="فهرست موضوع‌ها" FontSize="12" FontWeight="SemiBold"
+                     Foreground="#44506B" Margin="8,6,8,8"/>
+          <ListBox x:Name="NavList" BorderThickness="0" Background="Transparent"
+                   HorizontalContentAlignment="Stretch"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="AutomationProperties.Name" Value="{Binding Title}"/>
+                <Setter Property="Padding" Value="8,7"/>
+                <Setter Property="Margin" Value="0,1"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                      <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter/>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="Bd" Property="Background" Value="#EDF3FF"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                          <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+                          <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="{Binding Icon}" FontSize="17" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding Title}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="2">
+        <Grid>
+          <FlowDocumentScrollViewer x:Name="DocView"
+                                    VerticalScrollBarVisibility="Auto"
+                                    HorizontalScrollBarVisibility="Disabled"
+                                    IsToolBarVisible="False"
+                                    FlowDirection="RightToLeft"
+                                    Background="Transparent"/>
+          <TextBlock x:Name="NoResultText" Text="موضوعی با این عبارت پیدا نشد. عبارت دیگری را امتحان کنید."
+                     Foreground="#8A94A8" FontSize="13" HorizontalAlignment="Center"
+                     VerticalAlignment="Center" Visibility="Collapsed"/>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- footer -->
+    <DockPanel Grid.Row="2" Margin="4,8,4,0" LastChildFill="False">
+      <TextBlock DockPanel.Dock="Right" Foreground="#8A94A8" FontSize="11"
+                 Text="میان‌بر: Ctrl+F جستجو • Esc بستن پنجره — راهنما در هر لحظه با کلید F1 در دسترس است."/>
+      <Button DockPanel.Dock="Left" x:Name="BtnClose" Content="بستن" Style="{StaticResource GhostBtn}"
+              MinWidth="90" IsCancel="True"/>
+    </DockPanel>
+  </Grid>
+</Window>

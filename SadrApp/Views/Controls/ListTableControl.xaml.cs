@@ -33,6 +33,29 @@ public partial class ListTableControl : UserControl
 
     public object? SelectedRow => Grid.SelectedItem;
 
+    public bool HasPrintButton => BtnPrint.Visibility == Visibility.Visible;
+
+    public int SearchTextLength => SearchBox.Text?.Length ?? 0;
+
+    // Keyboard-shortcut entry points driven by MainWindow (so they work even when
+    // focus is on the filter controls outside this user control).
+    public void TriggerNew() => NewClicked?.Invoke(this, EventArgs.Empty);
+    public void TriggerEdit() => EditClicked?.Invoke(this, EventArgs.Empty);
+    public void TriggerDelete() => DeleteClicked?.Invoke(this, EventArgs.Empty);
+    public void TriggerRefresh() => RefreshClicked?.Invoke(this, EventArgs.Empty);
+    public void TriggerPrint() => PrintClicked?.Invoke(this, EventArgs.Empty);
+
+    public void FocusSearch()
+    {
+        SearchBox.Focus();
+        SearchBox.SelectAll();
+    }
+
+    public void ClearSearch()
+    {
+        if (SearchBox.Text.Length > 0) SearchBox.Text = "";
+    }
+
     public void SetColumns(params DataGridColumn[] columns)
     {
         Grid.Columns.Clear();
@@ -64,6 +87,7 @@ public partial class ListTableControl : UserControl
     {
         var view = GetView();
         view?.Refresh();
+        UpdateStatus(view);
     }
 
     private ICollectionView? GetView() =>
@@ -82,7 +106,25 @@ public partial class ListTableControl : UserControl
         // A filter/reset re-numbers the rows so visible positions stay 1..N.
         var view = sender as ICollectionView ?? GetView();
         if (view is null) return;
-        Dispatcher.BeginInvoke(() => RenumberVisibleRows(view));
+        Dispatcher.BeginInvoke(() =>
+        {
+            RenumberVisibleRows(view);
+            UpdateStatus(view);
+        });
+    }
+
+    private void UpdateStatus(ICollectionView? view)
+    {
+        if (view is null)
+        {
+            CountText.Text = "";
+            EmptyHint.Visibility = Visibility.Visible;
+            return;
+        }
+        int count = 0;
+        foreach (var _ in view) count++;
+        CountText.Text = count == 0 ? "" : $"تعداد: {count}";
+        EmptyHint.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     /// <summary>Renumbers RowNumber as a stable 1..N over the currently visible rows.</summary>
@@ -113,5 +155,6 @@ public partial class ListTableControl : UserControl
             };
         }
         RenumberVisibleRows(view);
+        UpdateStatus(view);
     }
 }

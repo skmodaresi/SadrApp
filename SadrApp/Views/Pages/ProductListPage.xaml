@@ -11,9 +11,12 @@
     <TextBlock x:Name="PageTitle" Grid.Row="0" Style="{StaticResource H1}" Margin="0,0,0,10"/>
     <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="10" Margin="0,0,0,8">
       <StackPanel Orientation="Horizontal">
-        <Button x:Name="BtnExtraCats" Content="🗂 دسته‌های تکمیلی کالا" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"/>
-        <Button x:Name="BtnAttribs" Content="🧩 ویژگی‌های کالا" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"/>
-        <Button x:Name="BtnPrices" Content="💰 قیمت‌گذاری" Style="{StaticResource GhostBtn}"/>
+        <Button x:Name="BtnExtraCats" Content="🗂 دسته‌های تکمیلی کالا" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"
+                ToolTip="ابتدا یک کالا را انتخاب کنید؛ سپس دسته‌های اضافی آن را انتخاب کنید"/>
+        <Button x:Name="BtnAttribs" Content="🧩 ویژگی‌های کالا" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"
+                ToolTip="ثبت مقادیر ویژگی‌های کالای انتخاب‌شده"/>
+        <Button x:Name="BtnPrices" Content="💰 قیمت‌گذاری" Style="{StaticResource GhostBtn}"
+                ToolTip="مدیریت تاریخچهٔ قیمت کالای انتخاب‌شده (قیمت آخر، پیش‌فرض فاکتور می‌شود)"/>
       </StackPanel>
     </Border>
     <controls:ListTableControl x:Name="ListCtl" Grid.Row="2"/>

@@ -109,6 +109,7 @@ public partial class InvoiceEditorWindow : Window
     private readonly int? _invoiceId;
     private readonly int _initialType;
     private bool _loadedOk;
+    private bool _isSaving;
 
     /// <summary>After OK: the saved invoice id (null when cancelled).</summary>
     public int? SavedInvoiceId { get; private set; }
@@ -574,8 +575,26 @@ public partial class InvoiceEditorWindow : Window
         return $"{prefix}{y}-{count:0000}";
     }
 
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.F1)
+        {
+            HelpService.ShowHelp(this);
+            e.Handled = true;
+            return;
+        }
+        if ((e.Key == Key.S && Keyboard.Modifiers == ModifierKeys.Control) ||
+            (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.Control))
+        {
+            e.Handled = true;
+            if (!_isSaving) _ = SaveAsync();
+        }
+    }
+
     private async Task SaveAsync()
     {
+        if (_isSaving) return;
+        _isSaving = true;
         ErrorText.Text = "";
         try
         {
@@ -583,11 +602,13 @@ public partial class InvoiceEditorWindow : Window
             if (rows.Count == 0)
             {
                 ErrorText.Text = "حداقل یک ردیف کالا لازم است.";
+                _isSaving = false;
                 return;
             }
             if (DpDate.Value is null)
             {
                 ErrorText.Text = "تاریخ فاکتور را وارد کنید.";
+                _isSaving = false;
                 return;
             }
 
@@ -627,7 +648,10 @@ public partial class InvoiceEditorWindow : Window
                         "موجودی پیش‌بینی‌شده کالاهای زیر کافی نیست:\n" + string.Join("\n", shortfalls) +
                         "\n\nبا این حال فاکتور ذخیره شود؟", "هشدار موجودی",
                         MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                {
+                    _isSaving = false;
                     return;
+                }
             }
 
             Invoice inv;
@@ -723,6 +747,7 @@ public partial class InvoiceEditorWindow : Window
         }
         catch (Exception ex)
         {
+            _isSaving = false;
             MessageBox.Show(ex.Message, "خطا در ذخیره فاکتور", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

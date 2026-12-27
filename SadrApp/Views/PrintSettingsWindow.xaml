@@ -17,9 +17,12 @@
 
     <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="10" Margin="0,0,0,8">
       <StackPanel Orientation="Horizontal">
-        <Button x:Name="BtnAdd" Content="➕ جدید" Style="{StaticResource PrimaryBtn}" Margin="0,0,6,0"/>
-        <Button x:Name="BtnEdit" Content="✏️ ویرایش" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"/>
-        <Button x:Name="BtnDelete" Content="🗑 حذف" Style="{StaticResource DangerBtn}" Margin="0,0,6,0"/>
+        <Button x:Name="BtnAdd" Content="➕ جدید" Style="{StaticResource PrimaryBtn}" Margin="0,0,6,0"
+                ToolTip="ساخت چیدمان چاپ جدید"/>
+        <Button x:Name="BtnEdit" Content="✏️ ویرایش" Style="{StaticResource GhostBtn}" Margin="0,0,6,0"
+                ToolTip="ویرایش چیدمان چاپ انتخاب‌شده (دوبار کلیک هم کار می‌کند)"/>
+        <Button x:Name="BtnDelete" Content="🗑 حذف" Style="{StaticResource DangerBtn}" Margin="0,0,6,0"
+                ToolTip="حذف چیدمان چاپ انتخاب‌شده"/>
         <Button x:Name="BtnSetDefault" Content="⭐ پیش‌فرض" Style="{StaticResource GhostBtn}" ToolTip="این چیدمان هنگام چاپ به‌صورت پیش‌فرض انتخاب می‌شود"/>
       </StackPanel>
     </Border>
